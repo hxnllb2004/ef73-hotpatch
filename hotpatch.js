@@ -1,5 +1,20 @@
-window.__WB_HOTPATCH__={"schema": 1, "version": 2, "announce": true, "note": "恢复工坊功能面板", "items": ["恢复启动器首页「工坊功能」面板：金币、发币规则、卡包管理、一键删除作者自建卡", "按 73 版实际功能，移除「AI 强度/难度」和「新增球员动画」两个无效开关", "游戏功能（金币 2300、抽卡 100/900、删卡、扫描）本身不变，无需重装"], "size": 22059, "files": 1, "urls": [{"n": "workbench-ui", "primary": "https://cdn.jsdelivr.net/gh/hxnllb2004/ef73-hotpatch@main/workbench-ui.js", "fallback": "https://a298c5e3c79e7a88d.app.workbuddy.host/workbench-ui.js?sharecode=HH2M56Z6PA", "sha256": "76f2eb843ea37c5e26ce59f5ffaa7d4196c9292348fddea2af0b8b90ae254214", "size": 22059}], "updated": "2026-12-01 00:09:10"};
+window.__WB_HOTPATCH__={"schema": 1, "version": 3, "announce": true, "note": "修复扫描提示 + 在线更新验证", "items": ["扫描作者定制卡失败时，改为中文引导：提示需先在启动器下载游戏资源（球员数据库在资源包内）", "说明：扫描依赖游戏资源包，1.0.8.2 资源升级到 2026.11.29；原版在资源未下载时同样无法扫描", "本次为在线补丁（约 20KB），无需重装游戏"], "size": 22525, "files": 1, "urls": [{"n": "workbench-ui", "primary": "https://cdn.jsdelivr.net/gh/hxnllb2004/ef73-hotpatch@main/workbench-ui.js", "fallback": "https://a298c5e3c79e7a88d.app.workbuddy.host/workbench-ui.js?sharecode=HH2M56Z6PA", "sha256": "accf8f1795881e8c16d0217c35b85119ebee8ee4ea7cdbebd19c8da92c91ea5a", "size": 22525}], "updated": "2026-12-01 00:35:00"};
 (function(){if(window.__WB_WB2__)return;window.__WB_WB2__=1;
+
+(function(){
+  var api=window.LauncherApi;
+  if(!api||api.__wbNoticeWrapped)return;
+  var orig=api.notice;
+  api.__wbNoticeWrapped=true;
+  api.notice=function(t){
+    var s=String(t||'');
+    if(/RESOURCES_REQUIRED|gateway release|not installed|downloaded gateway|操作未完成，请重试/i.test(s)){
+      s="扫描需要先下载游戏资源（球员数据库在资源包里）。\n\n请在启动器首页点「下载资源」，等资源下载完成（约几百 MB，建议 Wi-Fi），再回来点「扫描作者定制卡」。\n\n这是游戏本身的机制，原版也是这样：资源没下好时扫描会失败。"+ (s.indexOf('RESOURCES')>=0 ? "\n\n[技术信息] "+s : "");
+    }
+    return orig.apply(this,[s]);
+  };
+})();
+
 /* 工坊功能面板 —— 追加式注入，不修改 launcher 原生逻辑。
    仅使用页面已存在的 window.LauncherApi（call/sheet/notice）与 localStorage。
    不接触 dex / app.imy / 在线更新数据，故不影响作者的在线更新。 */
@@ -278,8 +293,14 @@ window.__WB_HOTPATCH__={"schema": 1, "version": 2, "announce": true, "note": "�
       box.innerHTML = `${tr("共")} <b>${authorCards.length}</b> ${tr("张")}<br>${rows}`;
       if (del) { del.disabled = false; del.textContent = "② 确认删除 " + authorCards.length + " 张定制卡"; }
     } catch (e) {
-      if (a && a.notice) a.notice("扫描失败：" + (e && e.message ? e.message : e));
-      else window.alert("扫描失败：" + e);
+      var msg = (e && e.message) ? String(e.message) : String(e);
+      var tip;
+      if (/RESOURCES_REQUIRED|gateway release|not installed|downloaded gateway/i.test(msg)) {
+        tip = "扫描需要先下载游戏资源（球员数据库在资源包里）。\n\n请在启动器首页点「下载资源」，等资源下载完成（约几百 MB，建议 Wi-Fi），再回来扫描。\n\n这是游戏本身的机制，原版也一样：资源没下好时扫描会失败。";
+      } else {
+        tip = "扫描失败：" + msg;
+      }
+      if (a && a.notice) a.notice(tip); else window.alert(tip);
     }
   }
   async function authorDelete() {
