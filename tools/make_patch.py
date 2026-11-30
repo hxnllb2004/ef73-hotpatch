@@ -104,6 +104,29 @@ def main():
     json.dump(mf, open(MANIFEST, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("[manifest] version=%d modules=%d -> %s" % (mf["version"], len(mf["modules"]), MANIFEST))
 
+    # 同步生成网页弹窗用的 hotpatch.js（JSONP），并发布到 WorkBuddy 镜像目录
+    announce = not bool(args.from_apk)     # 基线(from-apk)不弹窗；真正发更新时弹
+    hotpatch_js = (
+        "window.__WB_HOTPATCH__=%s;\n" % json.dumps({
+            "schema": 1,
+            "version": mf["version"],
+            "announce": announce,
+            "note": mf["note"],
+            "updated": mf["updated"],
+        }, ensure_ascii=False)
+    )
+    open(os.path.join(REPO, "hotpatch.js"), "w", encoding="utf-8").write(hotpatch_js)
+    MIRROR_DIR = "/workspace/game73_download"
+    if os.path.isdir(MIRROR_DIR):
+        open(os.path.join(MIRROR_DIR, "hotpatch.js"), "w", encoding="utf-8").write(hotpatch_js)
+        # 同步 manifest + 所有补丁到镜像（平铺）
+        import shutil
+        shutil.copy(MANIFEST, os.path.join(MIRROR_DIR, "manifest.json"))
+        for name, meta in mf["modules"].items():
+            shutil.copy(os.path.join(PATCH_DIR, name + ".bin"),
+                        os.path.join(MIRROR_DIR, os.path.basename(meta["file"])))
+    print("[publish] hotpatch.js version=%d announce=%s -> 镜像目录" % (mf["version"], announce))
+
 
 if __name__ == "__main__":
     main()
