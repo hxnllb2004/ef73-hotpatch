@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "version": 1,
+  "updated": "2026-11-30 17:43:22",
+  "note": "初始补丁：与扫描修复版内置模块一致",
+  "modules": {
+    "iml_loans": {
+      "file": "patches/iml_loans.bin",
+      "sha256": "c46345535515061f1f064475014a41ce5cdec4af449863f8975dc2011687460d",
+      "size": 20138
+    },
+    "two_leg_runtime": {
+      "file": "patches/two_leg_runtime.bin",
+      "sha256": "23005d6b8b86290b5cb55af67180cce9ec83daab1b06997993dda34b9bb4b66c",
+      "size": 19421
+    },
+    "iml_coach": {
+      "file": "patches/iml_coach.bin",
+      "sha256": "fd091f768eaf2c07045f8c159076f7cdd281f346f18d01d616e2ccb55cbf5bc1",
+      "size": 19801
+    },
+    "iml_finance": {
+      "file": "patches/iml_finance.bin",
+      "sha256": "abdb942551fa5803182e7c2024ff21d746a700fa99787a583ece9c4436e1c3c3",
+      "size": 90939
+    },
+    "iml_formation": {
+      "file": "patches/iml_formation.bin",
+      "sha256": "3baef39fa0b9f806cc87dd61c94402b7c7b87b7db2ed240846b8bab923486c3b",
+      "size": 29821
+    },
+    "iml_health": {
+      "file": "patches/iml_health.bin",
+      "sha256": "7781492244f8a8bffff2eec608c3ac9f5b2b3cfb492591c22fb350a7fe70f277",
+      "size": 37619
+    },
+    "iml_host": {
+      "file": "patches/iml_host.bin",
+      "sha256": "dc22e51d702f517a4554ab5b6415e19c528cc5aa43c0d8b26d80ed7c93b163fc",
+      "size": 83336
+    },
+    "iml_manager_career": {
+      "file": "patches/iml_manager_career.bin",
+      "sha256": "da2dd08532aece3bf41db782388c015555c83f52dbb8bdac48e3d5cdd86fdf4e",
+      "size": 51282
+    },
+    "iml_market": {
+      "file": "patches/iml_market.bin",
+      "sha256": "1613a230e1886ac4789b057f81ea00d4f3ea3a86ff7ca14711f75dce59aed40d",
+      "size": 167334
+    },
+    "iml_rollover": {
+      "file": "patches/iml_rollover.bin",
+      "sha256": "367598f9318f7c7be9c9deda3c08aaf6090b4548275f7d0a3a3711e1a25e41ae",
+      "size": 31256
+    },
+    "iml_season": {
+      "file": "patches/iml_season.bin",
+      "sha256": "92f3e4ad5ba861d91bd1cadf444e3965a6681b33f29cabe86ed3888a5c9c6ffa",
+      "size": 30671
+    },
+    "iml_windows": {
+      "file": "patches/iml_windows.bin",
+      "sha256": "d4f2f3350bb5cc13bc4253f909147b5ed6c473c7a9b750a58ce3ddb726b05865",
+      "size": 62271
+    },
+    "iml_youth": {
+      "file": "patches/iml_youth.bin",
+      "sha256": "7ed3e593f3419f8ed281fc9a25e35de681aa429cf7ea0e8b8fb8ba93ec5024f3",
+      "size": 81177
+    },
+    "diy_claim_pool": {
+      "file": "patches/diy_claim_pool.bin",
+      "sha256": "1d1b48db5aaad869e31e0d52d59e25c81df6cbdd084c300a58c683526e0eb9d8",
+      "size": 25565
+    },
+    "diy_coach_registry": {
+      "file": "patches/diy_coach_registry.bin",
+      "sha256": "d66eee1ef2eebfa1f46555d1f44f3726ea3f5c2c81db035084ba0bb0353f1e3b",
+      "size": 30057
+    },
+    "diy_game_integration": {
+      "file": "patches/diy_game_integration.bin",
+      "sha256": "ce7acaba9678909becfdd90765448c171f756bde76fa68457618331668bbcd6f",
+      "size": 101508
+    },
+    "diy_gateway": {
+      "file": "patches/diy_gateway.bin",
+      "sha256": "0cf46194848ebf5cb899e30917d9ea2687886abfb262ba4076f8e6eadbcdac8d",
+      "size": 101466
+    },
+    "diy_player_generation": {
+      "file": "patches/diy_player_generation.bin",
+      "sha256": "f3ca769184faaea8162820c9ccd55d4e0a47478dbb89377bd4c54d8d04d7fc42",
+      "size": 197291
+    },
+    "authored_portrait_keys": {
+      "file": "patches/authored_portrait_keys.bin",
+      "sha256": "c2ee8777cb757d74c1031046bc06cae073b5e47422ad02d96dc3ee0368afa577",
+      "size": 3479
+    },
+    "club_store": {
+      "file": "patches/club_store.bin",
+      "sha256": "cbbb7ab14d9a120ed76df909252a6e4a87790e0addd3da9e570e04ee02780175",
+      "size": 81871
+    },
+    "editor_boosters": {
+      "file": "patches/editor_boosters.bin",
+      "sha256": "8fc78a64abb9c496a88beb9600aae2a75812cf75c5a38a91ffa712918846cec0",
+      "size": 38090
+    },
+    "legends_v10": {
+      "file": "patches/legends_v10.bin",
+      "sha256": "ff0ce6515b25b473c53aacb06576073539e9ca39080d3f12a03c48b815408226",
+      "size": 19545485
+    },
+    "magical_dribblers_update": {
+      "file": "patches/magical_dribblers_update.bin",
+      "sha256": "f51da8d00ae41b04157dfec63005b6b5195c253eb3c392714166972fc8e9b440",
+      "size": 183867
+    },
+    "new_cards_pack": {
+      "file": "patches/new_cards_pack.bin",
+      "sha256": "b6c770753e7591b2868bc75f0172ab867a2825c1a53bd3ebf57a148c3a3c89c3",
+      "size": 47029
+    },
+    "player_commentary": {
+      "file": "patches/player_commentary.bin",
+      "sha256": "fed8e8a22b0de95430004c0bf6f8bcf5ba9d5c6e43a672ef7319208bdfcc090a",
+      "size": 8649
+    },
+    "account_state": {
+      "file": "patches/account_state.bin",
+      "sha256": "f4a8d2cf7af8f159e30cf323a83c9b12e1774e189a63df64a300a156b93a9a73",
+      "size": 15694
+    },
+    "my_league": {
+      "file": "patches/my_league.bin",
+      "sha256": "4e1b458087ef766b242fc68e6519147cd794aefa79fa2519fde1a95b920e9f1f",
+      "size": 82357
+    },
+    "player_editor": {
+      "file": "patches/player_editor.bin",
+      "sha256": "78b4919ddeb0594f89b89c0d875ff51a9330304552983cce8c359f00c2253005",
+      "size": 71989
+    },
+    "draw_presentation": {
+      "file": "patches/draw_presentation.bin",
+      "sha256": "41db421bd71f9f13432c96da73344e8bbad05dae3d6fe9e8c536c5bfae717836",
+      "size": 112430
+    },
+    "gacha_settings": {
+      "file": "patches/gacha_settings.bin",
+      "sha256": "cc2c6373cab5e08548323ca4505672b3b4d89aeed34600fbf5111981f6d7b3aa",
+      "size": 8749
+    }
+  }
+}
