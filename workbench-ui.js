@@ -276,8 +276,14 @@
       box.innerHTML = `${tr("共")} <b>${authorCards.length}</b> ${tr("张")}<br>${rows}`;
       if (del) { del.disabled = false; del.textContent = "② 确认删除 " + authorCards.length + " 张定制卡"; }
     } catch (e) {
-      if (a && a.notice) a.notice("扫描失败：" + (e && e.message ? e.message : e));
-      else window.alert("扫描失败：" + e);
+      var msg = (e && e.message) ? String(e.message) : String(e);
+      var tip;
+      if (/RESOURCES_REQUIRED|gateway release|not installed|downloaded gateway/i.test(msg)) {
+        tip = "扫描需要先下载游戏资源（球员数据库在资源包里）。\n\n请在启动器首页点「下载资源」，等资源下载完成（约几百 MB，建议 Wi-Fi），再回来扫描。\n\n这是游戏本身的机制，原版也一样：资源没下好时扫描会失败。";
+      } else {
+        tip = "扫描失败：" + msg;
+      }
+      if (a && a.notice) a.notice(tip); else window.alert(tip);
     }
   }
   async function authorDelete() {
